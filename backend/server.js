@@ -13,10 +13,10 @@ app.post("/submit", (req, res) => {
 
     const {
         name,
-        age,
         gender,
         dob,
         address,
+        phone,
         category,
         education,
         degreeName
@@ -32,11 +32,12 @@ app.post("/submit", (req, res) => {
             body{
                 font-family: Arial, sans-serif;
                 background: linear-gradient(135deg, #667eea, #764ba2);
-                height: 100vh;
+                min-height: 100vh;
                 display:flex;
                 justify-content:center;
                 align-items:center;
                 margin:0;
+                padding:20px;
             }
 
             .card{
@@ -69,6 +70,7 @@ app.post("/submit", (req, res) => {
             .value{
                 margin-top:5px;
                 color:#222;
+                word-wrap: break-word;
             }
 
             .btn{
@@ -112,11 +114,6 @@ app.post("/submit", (req, res) => {
             </div>
 
             <div class="row">
-                <div class="label">Age</div>
-                <div class="value">${age}</div>
-            </div>
-
-            <div class="row">
                 <div class="label">Gender</div>
                 <div class="value">${gender}</div>
             </div>
@@ -129,6 +126,11 @@ app.post("/submit", (req, res) => {
             <div class="row">
                 <div class="label">Address</div>
                 <div class="value">${address}</div>
+            </div>
+
+            <div class="row">
+                <div class="label">Phone Number</div>
+                <div class="value">${phone}</div>
             </div>
 
             <div class="row">
