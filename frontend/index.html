@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Information Form</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            min-height:100vh;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+        }
+
+        .container{
+            width:100%;
+            max-width:650px;
+            background:white;
+            border-radius:18px;
+            padding:35px;
+            box-shadow:0 12px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+            color:#333;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#444;
+        }
+
+        input,
+        select,
+        textarea{
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #ccc;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus{
+            border-color:#667eea;
+            box-shadow:0 0 8px rgba(102,126,234,0.4);
+            outline:none;
+        }
+
+        textarea{
+            resize:none;
+            height:100px;
+        }
+
+        .row{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        .btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:#667eea;
+            color:white;
+            font-size:17px;
+            cursor:pointer;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#5a67d8;
+            transform:translateY(-2px);
+        }
+
+        #degreeField{
+            display:none;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(25px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:600px){
+
+            .row{
+                grid-template-columns:1fr;
+            }
+
+            .container{
+                padding:25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Contact Information Form</h1>
+
+        <form action="http://localhost:3000/submit" method="POST">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" placeholder="Enter age" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+
+                    <select name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" required>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea
+                    name="address"
+                    placeholder="Enter your address"
+                    required></textarea>
+            </div>
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label>Category</label>
+
+                    <select name="category" required>
+                        <option value="">Select Category</option>
+                        <option>General</option>
+                        <option>OBC</option>
+                        <option>SC</option>
+                        <option>ST</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Highest Education</label>
+
+                    <select
+                        name="education"
+                        id="education"
+                        onchange="showDegreeField()"
+                        required>
+
+                        <option value="">Select</option>
+                        <option>X</option>
+                        <option>XII</option>
+                        <option>Degree</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="form-group" id="degreeField">
+
+                <label>Which Degree?</label>
+
+                <input
+                    type="text"
+                    name="degreeName"
+                    placeholder="Example: B.E CSE">
+
+            </div>
+
+            <button class="btn" type="submit">
+                Submit Information
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function showDegreeField(){
+
+            const education =
+                document.getElementById("education").value;
+
+            const degreeField =
+                document.getElementById("degreeField");
+
+            if(education === "Degree"){
+                degreeField.style.display = "block";
+            }
+            else{
+                degreeField.style.display = "none";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

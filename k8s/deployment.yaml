@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-mini
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-mini
+  template:
+    metadata:
+      labels:
+        app: devops-mini
+    spec:
+      containers:
+      - name: devops-mini
+        image: devops-mini
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3000
